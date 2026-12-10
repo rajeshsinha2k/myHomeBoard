@@ -2,9 +2,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import Base, SessionLocal, engine
-from .routers import health
+from .routers import board
 from .seed import seed_initial_household
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -16,8 +15,7 @@ async def lifespan(app: FastAPI):
         db.close()
     yield
 
-
-app = FastAPI(title="myHomeBoard API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="myHomeBoard API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -27,4 +25,4 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(health.router)
+app.include_router(board.router)
